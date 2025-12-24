@@ -1,0 +1,16 @@
+{
+  "name": "SkyCast Weather",
+  "short_name": "SkyCast",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#ff9f43",
+  "description": "Premium glassmorphic weather application.",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1163/1163657.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

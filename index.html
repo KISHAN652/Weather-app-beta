@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast - Premium Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="weather-clear">
+    <div id="app-overlay"></div>
+    <div class="app-container">
+        <header>
+            <div class="top-bar">
+                <button id="location-btn" title="Detect My Location"><i class="fas fa-location-crosshairs"></i></button>
+                <div class="unit-toggle">
+                    <span id="unit-c" class="active">°C</span>
+                    <label class="switch">
+                        <input type="checkbox" id="unit-checkbox">
+                        <span class="slider round"></span>
+                    </label>
+                    <span id="unit-f">°F</span>
+                </div>
+                <button id="fav-btn" title="Add to Favorites"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="search-section">
+                <div class="search-container">
+                    <input type="text" id="city-input" placeholder="Search city..." autocomplete="off">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div id="recent-searches" class="recent-searches hidden">
+                    <!-- Recent cities will be injected here -->
+                </div>
+            </div>
+        </header>
+
+        <main id="weather-content" class="fade-in">
+            <!-- Current Weather Section -->
+            <section class="current-weather">
+                <div class="location">
+                    <h1 id="city-name">London</h1>
+                    <p id="current-date">Wednesday, 24 Dec 2025</p>
+                </div>
+                <div class="temp-container">
+                    <div id="weather-icon"><i class="fas fa-sun"></i></div>
+                    <div class="temp-info">
+                        <span id="temperature">20</span><span class="unit-display">°</span>
+                    </div>
+                </div>
+                <p id="weather-desc">Cloudy Sunny</p>
+            </section>
+
+            <!-- Hourly Forecast Section -->
+            <section class="hourly-section">
+                <div class="section-header">
+                    <h2>Hourly Forecast</h2>
+                    <button id="toggle-chart" title="Toggle Chart View"><i class="fas fa-chart-line"></i></button>
+                </div>
+                <div id="hourly-container" class="hourly-list">
+                    <!-- Hourly items injected here -->
+                </div>
+                <div id="chart-container" class="hidden">
+                    <canvas id="tempChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Dashboard Details Section -->
+            <section class="dashboard">
+                <div class="dashboard-grid">
+                    <div class="dash-card">
+                        <i class="fas fa-wind"></i>
+                        <p>Wind</p>
+                        <span id="wind-speed">12 km/h</span>
+                    </div>
+                    <div class="dash-card">
+                        <i class="fas fa-droplet"></i>
+                        <p>Humidity</p>
+                        <span id="humidity">65%</span>
+                    </div>
+                    <div class="dash-card">
+                        <i class="fas fa-sun"></i>
+                        <p>UV Index</p>
+                        <span id="uv-index">Low</span>
+                    </div>
+                    <div class="dash-card">
+                        <i class="fas fa-eye"></i>
+                        <p>Visibility</p>
+                        <span id="visibility">10 km</span>
+                    </div>
+                    <div class="dash-card">
+                        <i class="fas fa-leaf"></i>
+                        <p>Air Quality</p>
+                        <span id="aqi">Good</span>
+                    </div>
+                    <div class="dash-card">
+                        <i class="fas fa-arrows-up-to-line"></i>
+                        <p>Pressure</p>
+                        <span id="pressure">1012 hPa</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Solar Times Section -->
+            <section class="solar-section">
+                <div class="solar-card">
+                    <div class="solar-item">
+                        <i class="fas fa-sunrise"></i>
+                        <div>
+                            <p>Sunrise</p>
+                            <span id="sunrise">07:30 AM</span>
+                        </div>
+                    </div>
+                    <div class="solar-item">
+                        <i class="fas fa-sunset"></i>
+                        <div>
+                            <p>Sunset</p>
+                            <span id="sunset">04:30 PM</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7-Day Forecast Section -->
+            <section class="forecast">
+                <h2>7-Day Forecast</h2>
+                <div id="forecast-container" class="forecast-list">
+                    <!-- Daily items injected here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Skeleton Loading State -->
+        <div id="skeleton-loader" class="hidden">
+            <div class="skeleton skeleton-text" style="width: 60%; height: 40px; margin: 0 auto 10px;"></div>
+            <div class="skeleton skeleton-text" style="width: 40%; height: 20px; margin: 0 auto 30px;"></div>
+            <div class="skeleton-circle" style="width: 100px; height: 100px; margin: 0 auto 20px;"></div>
+            <div class="skeleton skeleton-text" style="width: 30%; height: 50px; margin: 0 auto 20px;"></div>
+            <div class="skeleton-grid-placeholder">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+        </div>
+
+        <div id="error-message" class="hidden">
+            <p>Error: City not found or location access denied.</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
